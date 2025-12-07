@@ -39,6 +39,10 @@ class UsageController extends Controller
             $item->decrement('stock');
             $item->refresh();
 
+            $item->update([
+                'total_harga' => $item->stock * $item->harga_satuan
+            ]);
+
             // Commit transaksi dulu sebelum dispatch job
             DB::commit();
 

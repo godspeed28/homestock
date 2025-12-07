@@ -43,7 +43,7 @@ class ItemController extends Controller
             'stock'         => $request->stock,
             'unit'          => $request->unit,
             'harga_satuan'  => $request->harga_satuan,
-            'total_harga'   => $total_harga,
+            'total_harga' => $request->stock * $request->harga_satuan,
             'minimum_stock' => $request->minimum_stock,
             'notif_enabled' => 1,
         ]);
@@ -84,6 +84,7 @@ class ItemController extends Controller
             'unit'          => $request->unit,
             'harga_satuan'  => $request->harga_satuan,
             'minimum_stock' => $request->minimum_stock,
+            'total_harga' => $request->stock * $request->harga_satuan,
         ]);
 
         // Hitung total harga setelah update

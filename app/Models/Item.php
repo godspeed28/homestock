@@ -17,7 +17,8 @@ class Item extends Model
         'unit',
         'harga_satuan',
         'minimum_stock',
-        'user_id'
+        'user_id',
+        'total_harga',
     ];
 
     // Relationship dengan category
